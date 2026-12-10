@@ -1,0 +1,37 @@
+name: Application CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Download source code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Install Java
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      # Step 3: Build and execute tests
+      - name: Build and Test
+        run: mvn clean verify
+
+      # Step 4: Upload application JAR
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: banking-application
+          path: target/*.jar
